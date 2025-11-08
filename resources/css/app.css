@@ -1,0 +1,147 @@
+/*
+Este es tu archivo CSS principal.
+Asegúrate de que las directivas de Tailwind estén presentes
+(probablemente ya lo están en tu proyecto).
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+Aquí pegamos TODAS las variables CSS y clases personalizadas
+que estaban en tu archivo Blade.
+*/
+:root {
+  /* Todas las variables CSS que proporcionaste para el tema */
+  --banner-height: 48px;
+  --banner-height-v2: 40px;
+  --full-height-with-banner: calc(100dvh - var(--banner-height));
+  --100dvw: 100dvw;
+  --100dvh: 100dvh;
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-red-500: oklch(.637 .237 25.331);
+  --color-red-600: oklch(.577 .245 27.325);
+  --color-amber-500: oklch(.769 .188 70.08);
+  --color-amber-600: oklch(.666 .179 58.318);
+  --color-green-500: oklch(.723 .219 149.579);
+  --color-green-600: oklch(.627 .194 149.214);
+  --color-emerald-500: oklch(.696 .17 162.48);
+  --color-blue-50: oklch(.97 .014 254.604);
+  --color-blue-500: oklch(.623 .214 259.815);
+  --color-blue-600: oklch(.546 .245 262.881);
+  --color-indigo-50: oklch(.962 .018 272.314);
+  --color-indigo-500: oklch(.585 .233 277.117);
+  --color-indigo-600: oklch(.511 .262 276.966);
+  --color-purple-500: oklch(.627 .265 303.9);
+  --color-purple-600: oklch(.558 .288 302.321);
+  --color-pink-500: oklch(.656 .241 354.308);
+  --color-pink-600: oklch(.592 .249 .584);
+  --color-rose-500: oklch(.645 .246 16.439);
+  --color-slate-50: oklch(.984 .003 247.858);
+  --color-black: #000;
+  --color-white: #fff;
+  --spacing: .25rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-2xl: 42rem;
+  --text-xs: .75rem;
+  --text-xs--line-height: calc(1 / .75);
+  --text-sm: .875rem;
+  --text-sm--line-height: calc(1.25 / .875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --font-weight-semibold: 600;
+  --tracking-tight: -.025em;
+  --radius-xs: .125rem;
+  --blur-md: 12px;
+  --default-transition-duration: .15s;
+  --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+  --default-font-family: var(--font-sans);
+  --default-font-feature-settings: var(--font-sans--font-feature-settings);
+  --default-font-variation-settings: var(--font-sans--font-variation-settings);
+  --default-mono-font-family: var(--font-mono);
+  --default-mono-font-feature-settings: var(--font-mono--font-feature-settings);
+  --default-mono-font-variation-settings: var(--font-mono--font-variation-settings);
+  --font-size: 16px;
+  --background: #fff;
+  --foreground: oklch(.145 0 0);
+  --card: #fff;
+  --card-foreground: oklch(.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(.145 0 0);
+  --primary: #030213;
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(.95 .0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #fff;
+  --border: #0000001a;
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: oklch(.708 0 0);
+  --chart-1: oklch(.646 .222 41.116);
+  --chart-2: oklch(.6 .118 184.704);
+  --chart-3: oklch(.398 .07 227.392);
+  --chart-4: oklch(.828 .189 84.429);
+  --chart-5: oklch(.769 .188 70.08);
+  --radius: .625rem;
+  --sidebar: oklch(.985 0 0);
+  --sidebar-foreground: oklch(.145 0 0);
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: oklch(.985 0 0);
+  --sidebar-accent: oklch(.97 0 0);
+  --sidebar-accent-foreground: oklch(.205 0 0);
+  --sidebar-border: oklch(.922 0 0);
+  --sidebar-ring: oklch(.708 0 0);
+}
+
+/*
+  Estilos base del body 
+  (probablemente ya gestionados por Tailwind, pero los mantenemos
+  por si acaso, tal como estaban en tu <style>)
+*/
+body {
+  font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+  color: var(--foreground);
+}
+
+/* Clases personalizadas que estaban en tu <style> */
+.bg-card { background-color: var(--card); }
+.text-card-foreground { color: var(--card-foreground); }
+.text-muted-foreground { color: var(--muted-foreground); }
+.bg-muted { background-color: var(--muted); }
+.text-foreground { color: var(--foreground); }
+.border-input { border-color: var(--border); }
+.bg-input-background { background-color: var(--input-background); }
+.placeholder\:text-muted-foreground::placeholder { color: var(--muted-foreground); }
+.text-primary-foreground { color: var(--primary-foreground); }
+.bg-primary { background-color: var(--primary); }
+.hover\:bg-primary\/90:hover { background-color: var(--primary); opacity: 0.9; }
+.hover\:bg-accent:hover { background-color: var(--accent); }
+.hover\:text-accent-foreground:hover { color: var(--accent-foreground); }
+
+.data-\[state\=active\]\:bg-card[data-state=active] { background-color: var(--card); }
+.data-\[state\=active\]\:text-foreground[data-state=active] { color: var(--foreground); }
+
+.border { border-width: 1px; border-color: var(--border); }
+.border-b { border-bottom-width: 1px; border-color: var(--border); }
+
+.focus-visible\:ring-\[3px\]:focus-visible {
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.focus-visible\:border-ring:focus-visible {
+  border-color: var(--ring);
+}
